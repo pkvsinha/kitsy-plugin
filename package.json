@@ -1,0 +1,76 @@
+{
+  "name": "@pkvsinha/kitsy-plugin",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Build-time plugin for @pkvsinha/xd to scan source files and emit tree-shaken CSS (Vite + Webpack).",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./vite": {
+      "import": "./dist/vite.mjs",
+      "require": "./dist/vite.cjs",
+      "types": "./dist/vite.d.ts"
+    },
+    "./webpack": {
+      "import": "./dist/webpack.mjs",
+      "require": "./dist/webpack.cjs",
+      "types": "./dist/webpack.d.ts"
+    },
+    "./loader": {
+      "import": "./dist/loader.mjs",
+      "require": "./dist/loader.cjs",
+      "types": "./dist/loader.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && rollup -c",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit"
+  },
+  "peerDependencies": {
+    "vite": ">=4",
+    "webpack": ">=5"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.25.0",
+    "@babel/traverse": "^7.25.0",
+    "csso": "^5.0.5",
+    "fast-glob": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/webpack": "^5.28.5",
+    "rollup": "^4.19.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "typescript": "^5.6.3",
+    "rimraf": "^5.0.5"
+  },
+  "keywords": [
+    "vite",
+    "webpack",
+    "plugin",
+    "css",
+    "tree-shaking",
+    "tailwind-like",
+    "xd",
+    "heypkv"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/pkvsinha/kitsy-plugin.git"
+  },
+  "author": "pkvsinha"
+}
